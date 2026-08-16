@@ -19,10 +19,10 @@ AI-style anomaly detection for logs using a lightweight n-gram (unigram + bigram
 Clone the repository:
 
 ```bash
-git clone https://github.com/<your-user>/sentinel.git
-cd sentinel
+git clone https://github.com/Mangesh-Bhattacharya/Log-Anomaly-Detector.git
+cd Log-Anomaly-Detector/sentinel
 chmod +x sentinel.sh
-````
+```
 
 Optional: install globally so you can just run `sentinel`:
 
