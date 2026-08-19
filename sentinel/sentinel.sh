@@ -19,7 +19,7 @@ set -euo pipefail
 
 VERSION="1.0.0"
 PROG="${0##*/}"
-RED=$'\033[31m'; GRN=$'\033[32m'; YLW=$'\033[33m'; BLU=$'\033[34m'; DIM=$'\033[2m'; RST=$'\033[0m'
+RED=$'\033[31m'; GRN=$'\033[32m'; YLW=$'\033[33m'; BLU=$'\033[34m'; RST=$'\033[0m'
 
 usage() {
   cat <<EOF
@@ -260,6 +260,7 @@ cmd_score() {
   local tmp_all tmp_top
   tmp_all="$(mktemp)"; tmp_top="$(mktemp)"
 
+  # shellcheck disable=SC2140  # intentional: shell concatenates these into META[p25]=... etc for awk -v
   awk -v UFILE="${model}/unigram.tsv" -v BFILE="${model}/bigram.tsv" \
       -v META["p25"]="${p25}" -v META["p50"]="${p50}" -v META["p75"]="${p75}" -v META["mad"]="${mad}" \
       "${AWK_SCORE}" "${input}" | sort -k2,2nr > "${tmp_all}"
@@ -297,6 +298,7 @@ cmd_watch() {
   p75="$(read_model_stat "${model}" p75)"; mad="$(read_model_stat "${model}" mad)"
 
   echo "${BLU}[*]${RST} Watching ${input} (z >= ${threshold}). Ctrl-C to exit."
+  # shellcheck disable=SC2140  # intentional: shell concatenates these into META[p25]=... etc for awk -v
   tail -F "${input}" | awk -v UFILE="${model}/unigram.tsv" -v BFILE="${model}/bigram.tsv" \
       -v META["p25"]="${p25}" -v META["p50"]="${p50}" -v META["p75"]="${p75}" -v META["mad"]="${mad}" \
       "${AWK_SCORE}" | awk -v thr="${threshold}" -v y="${YLW}" -v r="${RST}" '
